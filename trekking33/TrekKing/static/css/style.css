@@ -1,0 +1,155 @@
+/*
+style.css
+----------
+Trek King's color theme: deep maroon, light maroon, white, and black.
+We define the colors once as CSS variables at the top, so changing
+the theme later only means changing these few lines.
+
+We only override the small set of Bootstrap classes we actually use
+(navbar, buttons, cards, badges). Everything else is plain Bootstrap.
+*/
+
+:root {
+    --deep-maroon: #5c0a14;
+    --light-maroon: #9e2a3a;
+    --maroon-tint: #f7e9eb;   /* very light maroon, used for backgrounds */
+    --black: #1a1a1a;
+    --white: #ffffff;
+}
+
+/* ---------- Sticky footer layout ---------- */
+/* The body becomes a vertical flex container that's always at least
+   the full height of the screen. The main content area (.page-content)
+   is told to grow and fill any extra space, which pushes the footer
+   down to the bottom of the viewport -- instead of the footer floating
+   right after a short page's content. */
+html, body {
+    height: 100%;
+}
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.page-content {
+    flex: 1 0 auto;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--black);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ---------- Navbar ---------- */
+.navbar-trekking {
+    background-color: var(--deep-maroon);
+}
+.navbar-trekking .navbar-brand {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: 0.5px;
+    color: var(--white) !important;
+}
+.navbar-trekking .nav-link {
+    color: var(--white) !important;
+    font-weight: 500;
+}
+.navbar-trekking .nav-link {
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+}
+.navbar-trekking .navbar-text {
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+}
+.navbar-trekking .nav-link:hover {
+    color: var(--maroon-tint) !important;
+}
+
+/* ---------- Buttons ---------- */
+.btn-trekking {
+    background-color: var(--deep-maroon);
+    border-color: var(--deep-maroon);
+    color: var(--white);
+}
+.btn-trekking:hover {
+    background-color: var(--light-maroon);
+    border-color: var(--light-maroon);
+    color: var(--white);
+}
+.btn-outline-trekking {
+    background-color: transparent;
+    border: 1px solid var(--deep-maroon);
+    color: var(--deep-maroon);
+}
+.btn-outline-trekking:hover {
+    background-color: var(--deep-maroon);
+    color: var(--white);
+}
+
+/* ---------- Cards ---------- */
+.card-trekking {
+    border: 1px solid var(--light-maroon);
+    border-radius: 8px;
+}
+.card-trekking .card-header {
+    background-color: var(--deep-maroon);
+    color: var(--white);
+    font-weight: 600;
+}
+
+/* ---------- Badges for status ---------- */
+.badge-open       { background-color: var(--light-maroon); color: var(--white); }
+.badge-ongoing    { background-color: #6b4e1e; color: var(--white); }
+.badge-closed     { background-color: var(--black); color: var(--white); }
+.badge-pending    { background-color: #b0a8a8; color: var(--black); }
+.badge-completed  { background-color: var(--deep-maroon); color: var(--white); }
+
+/* ---------- Login page quote panel ---------- */
+.login-quote-panel {
+    background-color: var(--deep-maroon);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 40px;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+}
+.login-brand-quote-mark {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 4rem;
+    line-height: 1;
+    margin-bottom: 0;
+    color: var(--maroon-tint);
+}
+.login-quote-text {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    line-height: 1.4;
+}
+.login-quote-author {
+    color: var(--maroon-tint);
+    margin-top: 10px;
+}
+
+/* ---------- Misc ---------- */
+.hero-section {
+    background-color: var(--maroon-tint);
+    padding: 50px 20px;
+    border-radius: 8px;
+}
+a {
+    color: var(--deep-maroon);
+}
+a:hover {
+    color: var(--light-maroon);
+}
+.footer-trekking {
+    background-color: var(--black);
+    color: var(--white);
+    padding: 15px 0;
+    margin-top: 40px;
+}

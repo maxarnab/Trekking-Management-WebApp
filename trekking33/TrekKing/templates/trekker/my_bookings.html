@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-3">My Bookings</h2>
+
+<table class="table table-bordered">
+    <thead style="background-color: var(--maroon-tint);">
+        <tr><th>Trek</th><th>Location</th><th>Dates</th><th>Booking Date</th><th>Status</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b['trek_name'] }}</td>
+            <td>{{ b['location'] }}</td>
+            <td>{{ b['start_date'] }} &rarr; {{ b['end_date'] }}</td>
+            <td>{{ b['booking_date'] }}</td>
+            <td>{{ b['status'] }}</td>
+            <td>
+                {% if b['status'] == 'Booked' %}
+                <form method="POST" action="{{ url_for('trekker_cancel_booking', booking_id=b['id']) }}" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-outline-trekking">Cancel</button>
+                </form>
+                {% endif %}
+                <a href="{{ url_for('trekker_trek_detail', trek_id=b['trek_id']) }}" class="btn btn-sm btn-trekking">View Details</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center">You haven't booked any treks yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-3">{{ trek['name'] }}</h2>
+
+<div class="card card-trekking mb-4">
+    <div class="card-body">
+        <p><strong>Location:</strong> {{ trek['location'] }}</p>
+        <p><strong>Difficulty:</strong> {{ trek['difficulty'] }}</p>
+        <p><strong>Status:</strong> <span class="badge badge-{{ trek['status']|lower }}">{{ trek['status'] }}</span>
+            <small class="text-muted">(Open/Closed is set by Admin; Started/Completed is set by you)</small></p>
+        <p><strong>Dates:</strong> {{ trek['start_date'] }} &rarr; {{ trek['end_date'] }}</p>
+
+        <div class="mb-3">
+            {% if trek['status'] == 'Open' %}
+            <form method="POST" action="{{ url_for('staff_mark_started', trek_id=trek['id']) }}" class="d-inline">
+                <button type="submit" class="btn btn-trekking">Mark as Started</button>
+            </form>
+            {% elif trek['status'] == 'Ongoing' %}
+            <form method="POST" action="{{ url_for('staff_mark_completed', trek_id=trek['id']) }}" class="d-inline">
+                <button type="submit" class="btn btn-trekking">Mark as Completed</button>
+            </form>
+            {% else %}
+            <span class="text-muted">No status action available right now.</span>
+            {% endif %}
+        </div>
+
+        <form method="POST" class="row g-2 align-items-end">
+            <div class="col-auto">
+                <label class="form-label">Available Slots</label>
+                <input type="number" name="available_slots" min="0" class="form-control"
+                       value="{{ trek['available_slots'] }}">
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-trekking">Update Slots</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<h4>Registered Trekkers</h4>
+<table class="table table-bordered">
+    <thead style="background-color: var(--maroon-tint);">
+        <tr><th>Name</th><th>Email</th><th>Booking Date</th></tr>
+    </thead>
+    <tbody>
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b['user_name'] }}</td>
+            <td>{{ b['user_email'] }}</td>
+            <td>{{ b['booking_date'] }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="text-center">No trekkers registered yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ url_for('staff_dashboard') }}" class="btn btn-outline-trekking">&larr; Back to My Treks</a>
+
+{% endblock %}

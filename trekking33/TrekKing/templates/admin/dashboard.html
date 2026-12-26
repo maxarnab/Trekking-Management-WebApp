@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-2">
+        <div class="card card-trekking text-center">
+            <div class="card-body">
+                <h3>{{ total_treks }}</h3>
+                <p class="mb-0">Total Treks</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card card-trekking text-center">
+            <div class="card-body">
+                <h3>{{ open_treks }}</h3>
+                <p class="mb-0">Open Treks</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card card-trekking text-center">
+            <div class="card-body">
+                <h3>{{ total_staff }}</h3>
+                <p class="mb-0">Trek Staff</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card card-trekking text-center">
+            <div class="card-body">
+                <h3>{{ total_users }}</h3>
+                <p class="mb-0">Trekkers</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card card-trekking text-center">
+            <div class="card-body">
+                <h3>{{ total_bookings }}</h3>
+                <p class="mb-0">Active Bookings</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="card card-trekking text-center">
+            <div class="card-body">
+                <h3>{{ pending_staff_count }}</h3>
+                <p class="mb-0">Pending Approvals</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Search Everything</h4>
+<form method="GET" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input type="text" name="q" class="form-control"
+               placeholder="Search treks, staff, or trekkers by name/ID" value="{{ query }}">
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-trekking">Search</button>
+    </div>
+</form>
+
+{% if query %}
+<div class="mb-4">
+    <h5>Treks</h5>
+    {% if trek_results %}
+    <ul>
+        {% for t in trek_results %}
+        <li>#{{ t['id'] }} &mdash; {{ t['name'] }} ({{ t['location'] }}) &mdash;
+            <a href="{{ url_for('admin_edit_trek', trek_id=t['id']) }}">View / Edit</a></li>
+        {% endfor %}
+    </ul>
+    {% else %}<p class="text-muted">No matching treks.</p>{% endif %}
+
+    <h5>Staff</h5>
+    {% if staff_results %}
+    <ul>
+        {% for s in staff_results %}
+        <li>#{{ s['id'] }} &mdash; {{ s['name'] }} ({{ s['email'] }}) &mdash; {{ s['status'] }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}<p class="text-muted">No matching staff.</p>{% endif %}
+
+    <h5>Trekkers</h5>
+    {% if user_results %}
+    <ul>
+        {% for u in user_results %}
+        <li>#{{ u['id'] }} &mdash; {{ u['name'] }} ({{ u['email'] }}) &mdash; {{ u['status'] }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}<p class="text-muted">No matching trekkers.</p>{% endif %}
+</div>
+{% endif %}
+
+<h4>Staff Awaiting Approval</h4>
+{% if pending_staff %}
+<table class="table table-bordered">
+    <thead style="background-color: var(--maroon-tint);">
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        {% for s in pending_staff %}
+        <tr>
+            <td>{{ s['id'] }}</td>
+            <td>{{ s['name'] }}</td>
+            <td>{{ s['email'] }}</td>
+            <td>{{ s['phone'] }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('admin_approve_staff', user_id=s['id']) }}" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-trekking">Approve</button>
+                </form>
+                <form method="POST" action="{{ url_for('admin_reject_staff', user_id=s['id']) }}" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-outline-trekking">Reject</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted">No staff pending approval.</p>
+{% endif %}
+
+{% endblock %}

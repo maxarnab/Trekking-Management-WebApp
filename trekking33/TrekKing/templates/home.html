@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="hero-section text-center mb-5">
+    <h1 class="display-5" style="color: var(--deep-maroon); font-family: 'Playfair Display', Georgia, serif; font-weight: 800;">Welcome to Trek King</h1>
+    <p class="lead">Find, book, and manage treks - all in one place.</p>
+    {% if not session.get('user_id') %}
+        <a href="{{ url_for('register') }}" class="btn btn-trekking me-2">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline-trekking">Login</a>
+    {% endif %}
+</div>
+
+<h3 class="mb-3">Currently Open Treks</h3>
+<div class="row">
+    {% for trek in treks %}
+    <div class="col-md-4 mb-4">
+        <div class="card card-trekking h-100">
+            <div class="card-header">{{ trek['name'] }}</div>
+            <div class="card-body">
+                <p class="mb-1"><strong>Location:</strong> {{ trek['location'] }}</p>
+                <p class="mb-1"><strong>Difficulty:</strong> {{ trek['difficulty'] }}</p>
+                <p class="mb-1"><strong>Duration:</strong> {{ trek['duration_days'] }} days</p>
+                <p class="mb-1"><strong>Slots Left:</strong> {{ trek['available_slots'] }}</p>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p>No open treks right now. Please check back later.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

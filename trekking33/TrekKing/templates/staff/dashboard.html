@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">My Assigned Treks</h2>
+
+<div class="row">
+    {% for trek in treks %}
+    <div class="col-md-4 mb-4">
+        <div class="card card-trekking h-100">
+            <div class="card-header">{{ trek['name'] }}</div>
+            <div class="card-body">
+                <p class="mb-1"><strong>Location:</strong> {{ trek['location'] }}</p>
+                <p class="mb-1"><strong>Status:</strong>
+                    <span class="badge badge-{{ trek['status']|lower }}">{{ trek['status'] }}</span>
+                </p>
+                <p class="mb-1"><strong>Slots Left:</strong> {{ trek['available_slots'] }}</p>
+                <p class="mb-1"><strong>Dates:</strong> {{ trek['start_date'] }} &rarr; {{ trek['end_date'] }}</p>
+                <a href="{{ url_for('staff_trek_detail', trek_id=trek['id']) }}" class="btn btn-trekking mt-2">View / Manage</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No treks have been assigned to you yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
